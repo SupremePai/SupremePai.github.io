@@ -817,6 +817,7 @@
     async function load() {
       let loaded = null;
       if (token) {
+        setSync('busy', 'Checking GitHub access...');
         ghFetch('https://api.github.com/user')
           .then((r) => (r.ok ? r.json() : null))
           .then((u) => { if (u) { ghUser = u.login || ''; renderStatus(); } })
