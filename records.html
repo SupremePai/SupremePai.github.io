@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Records · Supreme Pai</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Mono:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=DM+Sans:opsz,wght@9..40,400;9..40,500&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -20,8 +20,8 @@
     body {
       background: var(--bg);
       color: var(--ink);
-      font-family: 'DM Mono', monospace;
-      font-weight: 300;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 400;
       min-height: 100vh;
       padding: 0 24px;
     }
@@ -31,6 +31,7 @@
     header { padding: 52px 0 40px; }
 
     .eyebrow {
+      font-family: 'DM Mono', monospace;
       font-size: 0.68rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -48,10 +49,10 @@
       letter-spacing: -0.02em;
       margin-bottom: 20px;
     }
-    header h1 em { font-style: italic; color: var(--muted); }
+    header h1 em { font-style: normal; color: var(--muted); }
 
-    .tagline { font-size: 0.78rem; color: var(--muted); line-height: 1.7; max-width: 420px; }
-    .tagline .highlight { color: var(--pop); font-style: italic; }
+    .tagline { font-size: 0.95rem; color: var(--muted); line-height: 1.7; max-width: 420px; }
+    .tagline .highlight { color: var(--pop); }
 
     .divider { height: 1px; background: var(--border); position: relative; }
     .divider::after {
@@ -69,6 +70,7 @@
       margin-bottom: 28px;
     }
     .section-label {
+      font-family: 'DM Mono', monospace;
       font-size: 0.65rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -76,7 +78,7 @@
       margin-right: auto;
     }
     .bar input, .bar select {
-      font: inherit; font-size: 0.7rem; color: var(--ink);
+      font: inherit; font-size: 0.8rem; color: var(--ink);
       background: #fff; border: 1px solid var(--border); border-radius: 2px;
       padding: 6px 8px; outline: none; transition: border-color 0.2s;
     }
@@ -107,22 +109,21 @@
 
     .r-title {
       font-family: 'Instrument Serif', serif;
-      font-size: 1rem; line-height: 1.2;
+      font-size: 1.15rem; line-height: 1.2;
       letter-spacing: -0.01em;
       margin-bottom: 3px;
       transition: color 0.2s ease;
     }
-    .r-artist { font-size: 0.68rem; line-height: 1.5; margin-bottom: 2px; }
-    .r-meta { font-size: 0.62rem; color: var(--muted); font-style: italic; line-height: 1.5; }
+    .r-artist { font-size: 0.8rem; line-height: 1.5; margin-bottom: 2px; }
+    .r-meta { font-size: 0.72rem; color: var(--muted); line-height: 1.5; }
 
-    .notice { font-size: 0.78rem; color: var(--muted); line-height: 1.7; font-style: italic; }
+    .notice { font-size: 0.9rem; color: var(--muted); line-height: 1.7; }
     .notice a { color: var(--pop); }
 
     footer {
       padding-bottom: 48px;
-      font-size: 0.65rem;
+      font-size: 0.8rem;
       color: var(--muted);
-      letter-spacing: 0.08em;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -136,7 +137,7 @@
   <header>
     <p class="eyebrow"><a href="index.html">Supreme Pai's Space</a></p>
     <h1>Records <em>on the shelf</em></h1>
-    <p class="tagline">My record collection, pulled from Discogs <span class="highlight">once a day.</span></p>
+    <p class="tagline">My record collection.</p>
   </header>
 
   <div class="divider"></div>

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tier Lists · Supreme Pai</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Mono:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=DM+Sans:opsz,wght@9..40,400;9..40,500&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -20,8 +20,8 @@
     body {
       background: var(--bg);
       color: var(--ink);
-      font-family: 'DM Mono', monospace;
-      font-weight: 300;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 400;
       min-height: 100vh;
       padding: 0 24px;
     }
@@ -31,6 +31,7 @@
     header { padding: 52px 0 40px; }
 
     .eyebrow {
+      font-family: 'DM Mono', monospace;
       font-size: 0.68rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -48,10 +49,10 @@
       letter-spacing: -0.02em;
       margin-bottom: 20px;
     }
-    header h1 em { font-style: italic; color: var(--muted); }
+    header h1 em { font-style: normal; color: var(--muted); }
 
-    .tagline { font-size: 0.78rem; color: var(--muted); line-height: 1.7; max-width: 420px; }
-    .tagline .highlight { color: var(--pop); font-style: italic; }
+    .tagline { font-size: 0.95rem; color: var(--muted); line-height: 1.7; max-width: 420px; }
+    .tagline .highlight { color: var(--pop); }
 
     .divider { height: 1px; background: var(--border); position: relative; }
     .divider::after {
@@ -65,6 +66,7 @@
     main { padding: 52px 0 80px; }
 
     .section-label {
+      font-family: 'DM Mono', monospace;
       font-size: 0.65rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -87,13 +89,14 @@
     .list-head { display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: start; }
     .list-name {
       font-family: 'Instrument Serif', serif;
-      font-size: 1.15rem;
+      font-size: 1.3rem;
       letter-spacing: -0.01em;
       margin-bottom: 6px;
       transition: color 0.2s ease;
     }
-    .list-meta { font-size: 0.72rem; color: var(--muted); line-height: 1.6; font-style: italic; }
+    .list-meta { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
     .list-tag {
+      font-family: 'DM Mono', monospace;
       font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase;
       color: var(--muted); border: 1px solid var(--border);
       padding: 4px 8px; border-radius: 2px; white-space: nowrap; margin-top: 4px;
@@ -109,17 +112,16 @@
     }
     .top-items { display: flex; flex-wrap: wrap; gap: 4px; padding: 6px; }
     .top-items span {
-      font-size: 0.66rem; border: 1px solid var(--border); background: var(--bg);
+      font-size: 0.75rem; border: 1px solid var(--border); background: var(--bg);
       padding: 4px 7px; border-radius: 2px;
     }
 
-    .notice { font-size: 0.78rem; color: var(--muted); line-height: 1.7; font-style: italic; }
+    .notice { font-size: 0.9rem; color: var(--muted); line-height: 1.7; }
 
     footer {
       padding-bottom: 48px;
-      font-size: 0.65rem;
+      font-size: 0.8rem;
       color: var(--muted);
-      letter-spacing: 0.08em;
       display: flex;
       justify-content: space-between;
       align-items: center;

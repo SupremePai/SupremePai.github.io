@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MLB Series Stats Tracker</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<title>MLB Series Stats · Supreme Pai</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #f5f3fa;
@@ -35,38 +35,46 @@
     min-height: 100vh;
   }
 
-  /* Header */
-  .header {
-    background: linear-gradient(135deg, #f0ebfa 0%, #ede7f6 100%);
-    border-bottom: 2px solid #d4a017;
-    padding: 20px 28px;
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    backdrop-filter: blur(12px);
-  }
-  .header h1 {
-    font-family: 'Instrument Serif', serif;
-    font-size: 26px;
-    font-weight: 400;
-    color: #3b1f6e;
-    letter-spacing: -0.5px;
-  }
-  .header h1 em { color: var(--accent); font-style: italic; }
-  .header .sub {
+  /* Header (shared site pattern) */
+  header, .divider, .controls { max-width: 1400px; margin: 0 auto; }
+  header { padding: 52px 28px 40px; }
+  .eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
     color: var(--muted);
-    font-size: 11px;
-    margin-top: 2px;
-    letter-spacing: 0.3px;
+    margin-bottom: 18px;
   }
-  .header-right {
-    margin-left: auto;
+  .eyebrow a { color: inherit; text-decoration: none; transition: color 0.2s; }
+  .eyebrow a:hover { color: var(--accent); }
+  header h1 {
+    font-family: 'Instrument Serif', serif;
+    font-weight: 400;
+    font-size: clamp(2rem, 5vw, 2.8rem);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    margin-bottom: 20px;
+  }
+  header h1 em { font-style: normal; color: var(--accent); }
+  .tagline { font-size: 0.95rem; color: var(--muted); line-height: 1.7; max-width: 460px; }
+  .divider { height: 1px; background: var(--border); position: relative; }
+  .divider-wrap { padding: 0 28px; }
+  .divider::after {
+    content: '✦';
+    position: absolute; left: 0; top: 50%;
+    transform: translateY(-50%);
+    font-size: 10px; color: var(--accent);
+    background: var(--bg); padding-right: 10px;
+  }
+  .controls {
     display: flex;
     align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
     gap: 12px;
+    padding: 32px 28px 0;
   }
   .season-select {
     background: #ffffff;
@@ -93,10 +101,11 @@
   }
   .series-count-select:focus { border-color: var(--accent); }
   .ctrl-label {
-    font-size: 10px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
     color: var(--muted);
     text-transform: uppercase;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.14em;
     margin-right: -6px;
   }
 
@@ -355,6 +364,17 @@
   }
   .module-error.show { display: block; }
 
+  footer {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 12px 28px 48px;
+    font-size: 0.8rem;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+  }
+  footer .left::before { content: '— '; }
+
   /* Scrollbar */
   ::-webkit-scrollbar { width: 5px; height: 5px; }
   ::-webkit-scrollbar-track { background: var(--surface); }
@@ -363,8 +383,9 @@
   /* Responsive */
   @media (max-width: 500px) {
     .modules { padding: 12px; gap: 12px; grid-template-columns: 1fr; }
-    .header { padding: 14px 16px; flex-wrap: wrap; }
-    .header h1 { font-size: 20px; }
+    header { padding: 40px 12px 28px; }
+    .divider-wrap { padding: 0 12px; }
+    .controls { padding: 24px 12px 0; justify-content: flex-start; }
     .series-stats-grid { grid-template-columns: repeat(5, 1fr); }
   }
 
@@ -382,12 +403,15 @@
 </head>
 <body>
 
-<div class="header">
-  <div>
-    <h1><img src="pailogo.png" style="height:40px;vertical-align:middle;margin-right:10px;border-radius:4px;">Supreme Pai's Series Stats Searcher</h1>
-    <div class="sub">Search any MLB player &middot; View recent series stats &middot; Side-by-side comparison</div>
-  </div>
-  <div class="header-right">
+<header>
+  <p class="eyebrow"><a href="index.html">Supreme Pai's Space</a></p>
+  <h1>MLB Series Stats <em>searcher</em></h1>
+  <p class="tagline">Look up any MLB player's recent series, side by side.</p>
+</header>
+
+<div class="divider-wrap"><div class="divider"></div></div>
+
+<div class="controls">
     <span class="ctrl-label">Season</span>
     <select class="season-select" id="seasonSelect"></select>
     <span class="ctrl-label">Show</span>
@@ -397,10 +421,14 @@
       <option value="7">Last 7 series</option>
       <option value="10">Last 10 series</option>
     </select>
-  </div>
 </div>
 
 <div class="modules" id="modules"></div>
+
+<footer>
+  <span class="left">Data from the MLB Stats API.</span>
+  <span>✦</span>
+</footer>
 
 <script>
 (function(){
