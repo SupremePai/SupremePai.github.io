@@ -809,6 +809,7 @@
           .catch(() => {});
         try {
           loaded = (await ghRead()).data;
+          await checkWrite();
           setSync('ok');
         } catch (err) {
           setSync('error', err.message);
@@ -901,6 +902,17 @@
       throw new Error('The data kept changing while saving. Try again.');
     }
 
+    // The repo is public, so any token can read it. Ask GitHub whether this account can push.
+    async function checkWrite() {
+      const res = await ghFetch(`https://api.github.com/repos/${GH.owner}/${GH.repo}`);
+      if (!res.ok) throw await ghError(res, 'read');
+      const perms = (await res.json()).permissions;
+      if (perms && !perms.push && !perms.admin && !perms.maintain) {
+        throw new Error(`The GitHub account ${ghUser || 'behind this token'} can't edit ${GH.owner}/${GH.repo}. ` +
+          `Make the token while signed in to GitHub as ${GH.owner}.`);
+      }
+    }
+
     async function connect(newToken) {
       token = newToken;
       const who = await ghFetch('https://api.github.com/user');
@@ -912,6 +924,7 @@
       ghUser = (await who.json()).login || '';
       try {
         data = (await ghRead()).data;
+        await checkWrite();
       } catch (err) { token = ''; ghUser = ''; throw err; }
       localStorage.setItem(TOKEN_KEY, token);
       setSync('ok');
