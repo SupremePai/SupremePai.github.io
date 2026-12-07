@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Records · Supreme Pai</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Mono:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #f7f6f2;
+      --ink: #1a1917;
+      --muted: #9a9890;
+      --border: #e0ddd7;
+      --pop: #2a9d8f;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'DM Mono', monospace;
+      font-weight: 300;
+      min-height: 100vh;
+      padding: 0 24px;
+    }
+
+    header, .divider, main, footer { max-width: 620px; margin: 0 auto; }
+
+    header { padding: 52px 0 40px; }
+
+    .eyebrow {
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+    .eyebrow a { color: inherit; text-decoration: none; transition: color 0.2s; }
+    .eyebrow a:hover { color: var(--pop); }
+
+    header h1 {
+      font-family: 'Instrument Serif', serif;
+      font-weight: 400;
+      font-size: clamp(2rem, 5vw, 2.8rem);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      margin-bottom: 20px;
+    }
+    header h1 em { font-style: italic; color: var(--muted); }
+
+    .tagline { font-size: 0.78rem; color: var(--muted); line-height: 1.7; max-width: 420px; }
+    .tagline .highlight { color: var(--pop); font-style: italic; }
+
+    .divider { height: 1px; background: var(--border); position: relative; }
+    .divider::after {
+      content: '✦';
+      position: absolute; left: 0; top: 50%;
+      transform: translateY(-50%);
+      font-size: 10px; color: var(--pop);
+      background: var(--bg); padding-right: 10px;
+    }
+
+    main { padding: 52px 0 80px; }
+
+    .bar {
+      display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+    .section-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-right: auto;
+    }
+    .bar input, .bar select {
+      font: inherit; font-size: 0.7rem; color: var(--ink);
+      background: #fff; border: 1px solid var(--border); border-radius: 2px;
+      padding: 6px 8px; outline: none; transition: border-color 0.2s;
+    }
+    .bar input { width: 160px; }
+    .bar input:focus, .bar select:focus { border-color: var(--pop); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px 18px;
+    }
+    @media (max-width: 520px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+
+    .record { text-decoration: none; color: inherit; display: block; }
+    .cover {
+      aspect-ratio: 1; width: 100%;
+      background: #ebe9e3; border: 1px solid var(--border);
+      overflow: hidden; margin-bottom: 10px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .cover img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform 0.3s ease;
+    }
+    .cover .blank { font-size: 1.4rem; color: var(--muted); }
+    .record:hover .cover img { transform: scale(1.04); }
+    .record:hover .r-title { color: var(--pop); }
+
+    .r-title {
+      font-family: 'Instrument Serif', serif;
+      font-size: 1rem; line-height: 1.2;
+      letter-spacing: -0.01em;
+      margin-bottom: 3px;
+      transition: color 0.2s ease;
+    }
+    .r-artist { font-size: 0.68rem; line-height: 1.5; margin-bottom: 2px; }
+    .r-meta { font-size: 0.62rem; color: var(--muted); font-style: italic; line-height: 1.5; }
+
+    .notice { font-size: 0.78rem; color: var(--muted); line-height: 1.7; font-style: italic; }
+    .notice a { color: var(--pop); }
+
+    footer {
+      padding-bottom: 48px;
+      font-size: 0.65rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    footer a { color: inherit; text-decoration: none; }
+    footer a:hover { color: var(--pop); }
+    footer .left::before { content: '— '; }
+  </style>
+</head>
+<body>
+  <header>
+    <p class="eyebrow"><a href="index.html">Supreme Pai's Space</a></p>
+    <h1>Records <em>on the shelf</em></h1>
+    <p class="tagline">My record collection, pulled from Discogs <span class="highlight">once a day.</span></p>
+  </header>
+
+  <div class="divider"></div>
+
+  <main>
+    <div class="bar">
+      <p class="section-label" id="count">Loading…</p>
+      <input id="q" type="search" placeholder="Search" aria-label="Search records">
+      <select id="sort" aria-label="Sort records">
+        <option value="added">Recently added</option>
+        <option value="artist">Artist</option>
+        <option value="title">Title</option>
+        <option value="year">Year</option>
+      </select>
+    </div>
+    <div class="grid" id="grid"></div>
+  </main>
+
+  <footer>
+    <span class="left"><a id="profile" href="https://www.discogs.com/user/SupremePai/collection">Full collection on Discogs</a></span>
+    <span>✦</span>
+  </footer>
+
+  <script>
+    const grid = document.getElementById('grid');
+    const count = document.getElementById('count');
+    const q = document.getElementById('q');
+    const sortSel = document.getElementById('sort');
+    let records = [];
+
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    // Sort "The Beatles" under B.
+    const sortKey = s => (s || '').toLowerCase().replace(/^the\s+/, '');
+
+    const sorters = {
+      added: (a, b) => (b.added || '').localeCompare(a.added || ''),
+      artist: (a, b) => sortKey(a.artist).localeCompare(sortKey(b.artist)) || (a.year || 0) - (b.year || 0),
+      title: (a, b) => sortKey(a.title).localeCompare(sortKey(b.title)),
+      year: (a, b) => (b.year || 0) - (a.year || 0) || sortKey(a.artist).localeCompare(sortKey(b.artist)),
+    };
+
+    function render() {
+      const term = q.value.trim().toLowerCase();
+      const shown = records
+        .filter(r => !term || [r.title, r.artist, r.label, r.year, ...r.genres, ...r.styles].join(' ').toLowerCase().includes(term))
+        .sort(sorters[sortSel.value]);
+
+      count.textContent = term
+        ? `${shown.length} of ${records.length} records`
+        : `${records.length} records`;
+
+      if (!shown.length) {
+        grid.innerHTML = '<p class="notice">Nothing matches that.</p>';
+        return;
+      }
+
+      grid.innerHTML = shown.map(r => {
+        const meta = [r.year, r.format, r.formatDetail].filter(Boolean).join(' · ');
+        const img = r.cover && !r.cover.includes('spacer.gif')
+          ? `<img src="${esc(r.cover)}" alt="" loading="lazy">`
+          : '<span class="blank">✦</span>';
+        return `<a class="record" href="https://www.discogs.com/release/${r.id}" target="_blank" rel="noopener">
+          <div class="cover">${img}</div>
+          <div class="r-title">${esc(r.title)}</div>
+          <div class="r-artist">${esc(r.artist)}</div>
+          <div class="r-meta">${esc(meta)}</div>
+        </a>`;
+      }).join('');
+    }
+
+    q.addEventListener('input', render);
+    sortSel.addEventListener('change', render);
+
+    fetch('data/discogs.json', { cache: 'no-cache' })
+      .then(res => { if (!res.ok) throw new Error(res.status); return res.json(); })
+      .then(data => { records = data.records || []; render(); })
+      .catch(() => {
+        count.textContent = 'Records';
+        grid.innerHTML = '<p class="notice">The collection hasn\'t been pulled from Discogs yet. In the meantime, <a href="https://www.discogs.com/user/SupremePai/collection">see it on Discogs</a>.</p>';
+      });
+  </script>
+</body>
+</html>
