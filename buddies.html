@@ -25,12 +25,13 @@
       --gold-soft: #f3e7cc;
       --shadow: 0 1px 2px rgba(60, 40, 20, 0.05), 0 6px 20px -8px rgba(60, 40, 20, 0.12);
 
-      --mana-w: #efe6c8;
-      --mana-u: #3c6ea6;
-      --mana-b: #2d2724;
-      --mana-r: #bf4630;
-      --mana-g: #3e7a4a;
-      --mana-c: #b9ada0;
+      /* Mana: soft tint fill, darker letter of the same hue, mid-tone ring */
+      --w-bg: #f2ead5; --w-fg: #866f3c; --w-ring: #ddcca2;
+      --u-bg: #dfe8f1; --u-fg: #3f6489; --u-ring: #b8cadd;
+      --b-bg: #e0dad5; --b-fg: #3e3632; --b-ring: #c2b8b0;
+      --r-bg: #f3ddd4; --r-fg: #a04c35; --r-ring: #e2b9a8;
+      --g-bg: #dee9d9; --g-fg: #406c47; --g-ring: #b7cfae;
+      --c-bg: #ebe5dc; --c-fg: #7d7266; --c-ring: #d4cabc;
 
       --serif: 'Fraunces', Georgia, 'Times New Roman', serif;
       --sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -359,20 +360,28 @@
     .pip {
       width: 18px; height: 18px;
       border-radius: 50%;
-      display: inline-grid;
-      place-items: center;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       font-size: 0.6rem;
       font-weight: 600;
       font-family: var(--sans);
-      color: #fff;
-      box-shadow: inset 0 -1px 0 rgba(0,0,0,0.15);
+      line-height: 1;
+      background: var(--bg-c, var(--c-bg));
+      color: var(--fg-c, var(--c-fg));
+      box-shadow: inset 0 0 0 1px var(--ring-c, var(--c-ring));
     }
-    .pip.W { background: var(--mana-w); color: #6b5a2c; box-shadow: inset 0 0 0 1px #d8caa0; }
-    .pip.U { background: var(--mana-u); }
-    .pip.B { background: var(--mana-b); }
-    .pip.R { background: var(--mana-r); }
-    .pip.G { background: var(--mana-g); }
-    .pip.C { background: var(--mana-c); }
+    /* Center capital letters on their cap height, not the em box (which leaves room for descenders) */
+    .pip, .color-toggles button { text-box: trim-both cap alphabetic; }
+    @supports not (text-box: trim-both cap alphabetic) {
+      .pip { padding-top: 0.09em; }
+      .color-toggles button { padding-top: 0.09em; }
+    }
+    .pip.W { --bg-c: var(--w-bg); --fg-c: var(--w-fg); --ring-c: var(--w-ring); }
+    .pip.U { --bg-c: var(--u-bg); --fg-c: var(--u-fg); --ring-c: var(--u-ring); }
+    .pip.B { --bg-c: var(--b-bg); --fg-c: var(--b-fg); --ring-c: var(--b-ring); }
+    .pip.R { --bg-c: var(--r-bg); --fg-c: var(--r-fg); --ring-c: var(--r-ring); }
+    .pip.G { --bg-c: var(--g-bg); --fg-c: var(--g-fg); --ring-c: var(--g-ring); }
 
     /* ---------- Input module ---------- */
     section.input { margin-top: 44px; }
@@ -437,16 +446,21 @@
       cursor: pointer;
       font-size: 0.72rem;
       font-weight: 600;
+      line-height: 1;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       color: var(--muted);
       transition: all 0.12s;
     }
     .color-toggles button:hover { border-color: var(--ink-2); }
-    .color-toggles button[aria-pressed="true"] { color: #fff; border-color: transparent; }
-    .color-toggles button[data-c="W"][aria-pressed="true"] { background: var(--mana-w); color: #6b5a2c; border-color: #d8caa0; }
-    .color-toggles button[data-c="U"][aria-pressed="true"] { background: var(--mana-u); }
-    .color-toggles button[data-c="B"][aria-pressed="true"] { background: var(--mana-b); }
-    .color-toggles button[data-c="R"][aria-pressed="true"] { background: var(--mana-r); }
-    .color-toggles button[data-c="G"][aria-pressed="true"] { background: var(--mana-g); }
+    .color-toggles button[aria-pressed="true"] { background: var(--bg-c); color: var(--fg-c); border-color: var(--fg-c); }
+    .color-toggles button[data-c="W"] { --bg-c: var(--w-bg); --fg-c: var(--w-fg); }
+    .color-toggles button[data-c="U"] { --bg-c: var(--u-bg); --fg-c: var(--u-fg); }
+    .color-toggles button[data-c="B"] { --bg-c: var(--b-bg); --fg-c: var(--b-fg); }
+    .color-toggles button[data-c="R"] { --bg-c: var(--r-bg); --fg-c: var(--r-fg); }
+    .color-toggles button[data-c="G"] { --bg-c: var(--g-bg); --fg-c: var(--g-fg); }
 
     .icon-btn {
       width: 30px; height: 30px;
