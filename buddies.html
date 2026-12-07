@@ -1,0 +1,1488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buddies: the Gathering</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #f3ece0;
+      --paper: #fbf7f0;
+      --paper-2: #f6efe3;
+      --ink: #2a221d;
+      --ink-2: #4a3f37;
+      --muted: #8c7e70;
+      --line: #e2d6c3;
+      --line-2: #d4c5ae;
+      --accent: #9c3f28;
+      --accent-soft: #f1ddd2;
+      --gold: #b0843a;
+      --gold-soft: #f3e7cc;
+      --shadow: 0 1px 2px rgba(60, 40, 20, 0.05), 0 6px 20px -8px rgba(60, 40, 20, 0.12);
+
+      --mana-w: #efe6c8;
+      --mana-u: #3c6ea6;
+      --mana-b: #2d2724;
+      --mana-r: #bf4630;
+      --mana-g: #3e7a4a;
+      --mana-c: #b9ada0;
+
+      --serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+      --sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    }
+
+    html { -webkit-text-size-adjust: 100%; }
+    [hidden] { display: none !important; }
+
+    body {
+      background:
+        radial-gradient(1200px 500px at 85% -10%, rgba(176, 132, 58, 0.10), transparent 60%),
+        radial-gradient(900px 400px at -10% 10%, rgba(156, 63, 40, 0.07), transparent 60%),
+        var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.5;
+      min-height: 100vh;
+      padding: 0 20px;
+    }
+
+    .wrap { max-width: 980px; margin: 0 auto; }
+
+    button, input, select { font: inherit; color: inherit; }
+
+    /* ---------- Header ---------- */
+    header.site {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      padding: 40px 0 22px;
+    }
+
+    .eyebrow {
+      font-size: 0.7rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .eyebrow a { color: inherit; text-decoration: none; border-bottom: 1px solid transparent; }
+    .eyebrow a:hover { color: var(--accent); border-color: currentColor; }
+
+    h1 {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: clamp(2rem, 4.6vw, 2.9rem);
+      line-height: 1.05;
+      letter-spacing: -0.015em;
+    }
+    h1 em { font-style: italic; font-weight: 400; color: var(--accent); }
+
+    .summary-line {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .summary-line span + span::before { content: '\00b7'; margin: 0 8px; color: var(--line-2); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--line-2);
+      background: var(--paper);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+      white-space: nowrap;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff8f2; }
+    .btn.primary:hover { background: #87351f; color: #fff8f2; }
+    .btn.ghost { background: transparent; }
+    .btn.small { padding: 5px 11px; font-size: 0.76rem; }
+    .btn.danger:hover { border-color: #a12d1f; color: #a12d1f; }
+    .btn[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+
+    /* ---------- Section headings ---------- */
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 0 0 12px;
+    }
+    h2 {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: 1.35rem;
+      letter-spacing: -0.01em;
+    }
+    .section-note { font-size: 0.78rem; color: var(--muted); }
+
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    /* ---------- Leaderboard ---------- */
+    .board { overflow-x: auto; }
+
+    table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+
+    .board th, .board td { padding: 12px 16px; text-align: right; white-space: nowrap; }
+    .board th:nth-child(1), .board td:nth-child(1) { width: 56px; text-align: center; padding-right: 0; }
+    .board th:nth-child(2), .board td:nth-child(2) { text-align: left; width: 34%; }
+    .board td.played { color: var(--muted); }
+
+    .board thead th {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      border-bottom: 1px solid var(--line);
+      background: var(--paper-2);
+    }
+    .board thead th:first-child { border-top-left-radius: 12px; }
+    .board thead th:last-child { border-top-right-radius: 12px; }
+
+    .sort-btn {
+      all: unset;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .sort-btn:hover { color: var(--ink); }
+    .sort-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+    .sort-btn::after {
+      content: '';
+      width: 0; height: 0;
+      border-left: 4px solid transparent;
+      border-right: 4px solid transparent;
+      border-top: 5px solid currentColor;
+      opacity: 0.2;
+    }
+    th[aria-sort] .sort-btn { color: var(--accent); }
+    th[aria-sort] .sort-btn::after { opacity: 1; }
+    th[aria-sort="ascending"] .sort-btn::after { transform: rotate(180deg); }
+
+    .board tbody tr { border-bottom: 1px solid var(--line); transition: background 0.12s; }
+    .board tbody tr:last-child { border-bottom: none; }
+    .board tbody tr:hover { background: #f8f1e6; }
+
+    .rank {
+      font-family: var(--serif);
+      font-style: italic;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+    tr.top .rank { color: var(--gold); font-weight: 600; }
+
+    .pname { font-weight: 500; font-size: 1rem; }
+    tr.top .pname::after {
+      content: 'Top of the table';
+      margin-left: 10px;
+      font-size: 0.64rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: var(--gold-soft);
+      padding: 2px 7px;
+      border-radius: 999px;
+      vertical-align: 2px;
+    }
+
+    .pct-cell { display: inline-flex; align-items: center; gap: 10px; justify-content: flex-end; }
+    .pct-bar { width: 64px; height: 4px; background: var(--line); border-radius: 2px; overflow: hidden; }
+    .pct-bar i { display: block; height: 100%; background: var(--accent); border-radius: 2px; }
+
+    .sort-btn .sm { display: none; }
+    .titles { font-family: var(--serif); font-size: 1.05rem; font-weight: 500; }
+    .titles.zero { color: var(--line-2); font-weight: 400; }
+
+    .empty {
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .empty strong { display: block; font-family: var(--serif); font-weight: 500; font-size: 1.15rem; color: var(--ink-2); margin-bottom: 4px; }
+
+    /* ---------- Events ---------- */
+    section.events { margin-top: 44px; }
+
+    .event-list { display: flex; flex-direction: column; gap: 12px; }
+
+    details.event { overflow: hidden; }
+    details.event > summary {
+      list-style: none;
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: 1fr auto 18px;
+      align-items: center;
+      gap: 20px;
+      padding: 18px 22px;
+    }
+    details.event > summary::-webkit-details-marker { display: none; }
+    details.event > summary:hover .ev-set { color: var(--accent); }
+    details.event > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 12px; }
+
+    .ev-set {
+      font-family: var(--serif);
+      font-size: 1.3rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      transition: color 0.15s;
+    }
+    .ev-num {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 400;
+      color: var(--muted);
+      margin-left: 6px;
+    }
+    .ev-meta { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+    .ev-meta span + span::before { content: '\00b7'; margin: 0 7px; color: var(--line-2); }
+
+    .ev-winner { text-align: right; }
+    .ev-winner .label {
+      font-size: 0.64rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+    }
+    .ev-winner .name { font-family: var(--serif); font-size: 1.1rem; font-weight: 500; display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
+    .ev-winner .rec { font-size: 0.78rem; color: var(--muted); font-family: var(--sans); font-weight: 400; }
+
+    .chev {
+      width: 9px; height: 9px;
+      border-right: 1.5px solid var(--muted);
+      border-bottom: 1.5px solid var(--muted);
+      transform: rotate(45deg) translateY(-3px);
+      transition: transform 0.2s;
+      justify-self: center;
+    }
+    details[open] .chev { transform: rotate(225deg) translateY(-1px); }
+
+    .ev-body {
+      border-top: 1px solid var(--line);
+      background: linear-gradient(var(--paper-2), var(--paper) 120px);
+      padding: 20px 22px 22px;
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 28px;
+    }
+
+    h3 {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .standings th, .standings td { padding: 8px 6px; text-align: left; }
+    .standings th { font-size: 0.66rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--line); }
+    .standings td { border-bottom: 1px solid var(--line); font-size: 0.9rem; }
+    .standings tr:last-child td { border-bottom: none; }
+    .standings .num { text-align: right; }
+    .standings .muted { color: var(--muted); }
+    .standings tr.won td:first-child { font-weight: 600; }
+    .standings tr.won td:first-child::before {
+      content: '';
+      display: inline-block;
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      margin-right: 8px;
+      vertical-align: 2px;
+    }
+
+    .round-label {
+      font-size: 0.68rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin: 12px 0 4px;
+    }
+    .round-label:first-of-type { margin-top: 0; }
+
+    .match {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 12px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+    .match:nth-child(even) { background: rgba(226, 214, 195, 0.28); }
+    .match .a { text-align: right; }
+    .match .score {
+      font-variant-numeric: tabular-nums;
+      font-family: var(--serif);
+      font-weight: 500;
+      min-width: 54px;
+      text-align: center;
+      color: var(--ink-2);
+    }
+    .match .w { font-weight: 600; color: var(--ink); }
+    .match .l { color: var(--muted); }
+    .match .d { color: var(--ink-2); }
+
+    .ev-actions {
+      grid-column: 1 / -1;
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+      border-top: 1px dashed var(--line-2);
+      padding-top: 14px;
+    }
+
+    /* ---------- Mana pips ---------- */
+    .pips { display: inline-flex; gap: 3px; vertical-align: middle; }
+    .pip {
+      width: 18px; height: 18px;
+      border-radius: 50%;
+      display: inline-grid;
+      place-items: center;
+      font-size: 0.6rem;
+      font-weight: 600;
+      font-family: var(--sans);
+      color: #fff;
+      box-shadow: inset 0 -1px 0 rgba(0,0,0,0.15);
+    }
+    .pip.W { background: var(--mana-w); color: #6b5a2c; box-shadow: inset 0 0 0 1px #d8caa0; }
+    .pip.U { background: var(--mana-u); }
+    .pip.B { background: var(--mana-b); }
+    .pip.R { background: var(--mana-r); }
+    .pip.G { background: var(--mana-g); }
+    .pip.C { background: var(--mana-c); }
+
+    /* ---------- Input module ---------- */
+    section.input { margin-top: 44px; }
+    section.input[hidden] { display: none; }
+
+    .input-card { padding: 22px; }
+
+    .status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--paper-2);
+      border: 1px solid var(--line);
+      font-size: 0.82rem;
+      color: var(--ink-2);
+      margin-bottom: 22px;
+    }
+    .status-bar .tools { display: flex; flex-wrap: wrap; gap: 6px; }
+    .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 8px; background: #7a9a6a; vertical-align: 0; }
+    .dirty .dot { background: var(--gold); }
+
+    fieldset { border: none; margin-bottom: 22px; }
+    legend {
+      font-family: var(--serif);
+      font-size: 1.05rem;
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+    legend small { font-family: var(--sans); font-size: 0.76rem; color: var(--muted); font-weight: 400; margin-left: 8px; }
+
+    .grid-4 { display: grid; grid-template-columns: 2fr 0.8fr 1.1fr 1.6fr; gap: 12px; }
+
+    label.field { display: flex; flex-direction: column; gap: 4px; font-size: 0.72rem; font-weight: 500; letter-spacing: 0.04em; color: var(--muted); text-transform: uppercase; }
+
+    input[type="text"], input[type="number"], input[type="date"], select {
+      width: 100%;
+      border: 1px solid var(--line-2);
+      background: #fffdf9;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.92rem;
+      text-transform: none;
+      letter-spacing: 0;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    input:focus, select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+    input[type="number"] { font-variant-numeric: tabular-nums; }
+
+    .rows { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+
+    .p-row { display: grid; grid-template-columns: 1fr auto auto; gap: 10px; align-items: center; }
+    .color-toggles { display: inline-flex; gap: 4px; }
+    .color-toggles button {
+      width: 30px; height: 30px;
+      border-radius: 50%;
+      border: 1px solid var(--line-2);
+      background: #fffdf9;
+      cursor: pointer;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--muted);
+      transition: all 0.12s;
+    }
+    .color-toggles button:hover { border-color: var(--ink-2); }
+    .color-toggles button[aria-pressed="true"] { color: #fff; border-color: transparent; }
+    .color-toggles button[data-c="W"][aria-pressed="true"] { background: var(--mana-w); color: #6b5a2c; border-color: #d8caa0; }
+    .color-toggles button[data-c="U"][aria-pressed="true"] { background: var(--mana-u); }
+    .color-toggles button[data-c="B"][aria-pressed="true"] { background: var(--mana-b); }
+    .color-toggles button[data-c="R"][aria-pressed="true"] { background: var(--mana-r); }
+    .color-toggles button[data-c="G"][aria-pressed="true"] { background: var(--mana-g); }
+
+    .icon-btn {
+      width: 30px; height: 30px;
+      border-radius: 50%;
+      border: 1px solid transparent;
+      background: transparent;
+      cursor: pointer;
+      color: var(--muted);
+      font-size: 1.1rem;
+      line-height: 1;
+    }
+    .icon-btn:hover { border-color: var(--line-2); color: #a12d1f; }
+
+    .m-row {
+      display: grid;
+      grid-template-columns: 64px 1fr 64px 14px 64px 1fr 30px;
+      gap: 8px;
+      align-items: center;
+    }
+    .m-row .vs { text-align: center; color: var(--muted); }
+    .round-wrap { display: block; }
+    .round-tag { display: none; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .standings td:first-child { white-space: nowrap; }
+    .m-head { font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 600; }
+    .m-head span { padding-left: 2px; }
+
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--line);
+      padding-top: 18px;
+    }
+    .form-actions .right { display: flex; gap: 8px; }
+    .connect { display: grid; gap: 12px; font-size: 0.9rem; color: var(--ink-2); }
+    .connect[hidden] { display: none; }
+    .token-row { display: flex; gap: 8px; }
+    .token-row input { flex: 1; min-width: 0; }
+    input[type="password"] {
+      width: 100%;
+      border: 1px solid var(--line-2);
+      background: #fffdf9;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.92rem;
+    }
+    .how summary { cursor: pointer; color: var(--accent); font-size: 0.85rem; font-weight: 500; }
+    .how ol { margin: 10px 0 8px 20px; display: grid; gap: 4px; font-size: 0.85rem; }
+    .how p { font-size: 0.8rem; color: var(--muted); }
+    .how a { color: var(--accent); }
+    .status-bar.error .dot { background: #a12d1f; }
+    .status-bar.off .dot { background: var(--line-2); }
+    .status-bar.busy .dot { background: var(--gold); animation: pulse 1s ease-in-out infinite; }
+    @keyframes pulse { 50% { opacity: 0.3; } }
+    #connectMsg:empty { display: none; }
+    .form-error { color: #a12d1f; font-size: 0.85rem; }
+    .form-ok { color: #4f7a3f; font-size: 0.85rem; }
+
+    .help { font-size: 0.8rem; color: var(--muted); line-height: 1.55; margin-top: 18px; }
+    .help code { font-size: 0.78rem; background: var(--paper-2); border: 1px solid var(--line); padding: 1px 5px; border-radius: 4px; }
+
+    footer.site {
+      margin-top: 56px;
+      padding: 22px 0 40px;
+      border-top: 1px solid var(--line);
+      font-size: 0.75rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+    }
+    footer.site a { color: inherit; }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 760px) {
+      body { padding: 0 14px; }
+      header.site { padding-top: 28px; align-items: flex-start; }
+      .board th, .board td { padding: 10px 6px; }
+      .board th:nth-child(1), .board td:nth-child(1) { width: 30px; }
+      .board th:nth-child(2), .board td:nth-child(2) { width: auto; }
+      .board th:last-child, .board td:last-child { padding-right: 12px; }
+      .sort-btn .lg { display: none; }
+      .sort-btn .sm { display: inline; }
+      .pct-bar { display: none; }
+      tr.top .pname::after { display: none; }
+      .section-head { flex-wrap: wrap; row-gap: 2px; }
+
+      /* Events */
+      details.event > summary { grid-template-columns: 1fr 14px; gap: 10px; padding: 16px; }
+      .ev-set { font-size: 1.2rem; }
+      .ev-winner { grid-column: 1; grid-row: 2; text-align: left; }
+      .ev-winner .name { justify-content: flex-start; }
+      .chev { grid-column: 2; grid-row: 1; align-self: start; margin-top: 8px; }
+      .ev-body { grid-template-columns: 1fr; padding: 16px 14px; gap: 22px; }
+      .standings th, .standings td { padding: 8px 4px; }
+      .standings th:last-child, .standings td:last-child { padding-right: 2px; }
+      .match { padding: 7px 6px; gap: 8px; }
+      .match .score { min-width: 42px; }
+      .ev-actions .btn { flex: 1; justify-content: center; padding: 10px; }
+
+      /* Input module: comfortable tap targets, 16px text so phones don't zoom on focus */
+      .input-card { padding: 16px 14px; }
+      input[type="text"], input[type="number"], input[type="date"], input[type="password"], select { font-size: 16px; padding: 10px 11px; }
+      .btn.small { padding: 8px 13px; font-size: 0.8rem; }
+      .status-bar .tools { width: 100%; }
+      .grid-4 { grid-template-columns: 1fr 1fr; }
+      .grid-4 > label:first-child, .grid-4 > label:last-child { grid-column: 1 / -1; }
+
+      .p-row {
+        grid-template-columns: 1fr 40px;
+        row-gap: 10px;
+        padding: 10px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: var(--paper-2);
+      }
+      .p-row .color-toggles { grid-column: 1 / -1; grid-row: 2; justify-content: space-between; }
+      .color-toggles button { width: 40px; height: 40px; font-size: 0.8rem; }
+      .icon-btn { width: 40px; height: 40px; font-size: 1.3rem; }
+
+      .m-head { display: none; }
+      .m-row {
+        grid-template-columns: 1fr 72px;
+        grid-template-areas:
+          "round del"
+          "a     ga"
+          "b     gb";
+        row-gap: 8px;
+        padding: 10px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: var(--paper-2);
+      }
+      .m-row .round-wrap { grid-area: round; }
+      .m-row > select:nth-of-type(1) { grid-area: a; }
+      .m-row > .ga { grid-area: ga; text-align: center; }
+      .m-row > .ga::placeholder, .m-row > .gb::placeholder { font-size: 0.8rem; }
+      .m-row > .vs { display: none; }
+      .m-row > .gb { grid-area: gb; text-align: center; }
+      .m-row > select:nth-of-type(2) { grid-area: b; }
+      .m-row > .icon-btn { grid-area: del; justify-self: end; }
+      .round-wrap { display: inline-flex; align-items: center; gap: 8px; }
+      .round-wrap .round-tag { display: inline; }
+      .round-wrap input { width: 72px; }
+
+      .form-actions { flex-direction: column-reverse; align-items: stretch; }
+      .form-actions .right { width: 100%; }
+      .form-actions .right .btn { flex: 1; justify-content: center; padding: 11px; }
+      #fWinner { max-width: none; }
+      footer.site { flex-direction: column; gap: 8px; }
+    }
+
+    @media (max-width: 380px) {
+      .board th, .board td { padding: 10px 4px; font-size: 0.9rem; }
+      .pname { font-size: 0.92rem; }
+      .color-toggles button { width: 36px; height: 36px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+
+    <header class="site">
+      <div>
+        <p class="eyebrow"><a href="/">Supreme Pai's Space</a> &nbsp;/&nbsp; Limited League</p>
+        <h1>Buddies: <em>the Gathering</em></h1>
+        <p class="summary-line" id="summaryLine"></p>
+      </div>
+      <button class="btn" id="toggleInput" aria-pressed="false" aria-controls="inputSection">Input</button>
+    </header>
+
+    <!-- Leaderboard -->
+    <section aria-labelledby="lbTitle">
+      <div class="section-head">
+        <h2 id="lbTitle">Standings</h2>
+        <span class="section-note">Match record across all events</span>
+      </div>
+      <div class="card board">
+        <table id="leaderboard">
+          <thead>
+            <tr>
+              <th scope="col">#</th>
+              <th scope="col" data-key="name"><button class="sort-btn">Name</button></th>
+              <th scope="col" data-key="events"><button class="sort-btn"><span class="lg">Played</span><span class="sm">Pl</span></button></th>
+              <th scope="col" data-key="w"><button class="sort-btn"><span class="lg">Wins</span><span class="sm">W</span></button></th>
+              <th scope="col" data-key="l"><button class="sort-btn"><span class="lg">Losses</span><span class="sm">L</span></button></th>
+              <th scope="col" data-key="pct"><button class="sort-btn"><span class="lg">Win %</span><span class="sm">Pct</span></button></th>
+              <th scope="col" data-key="titles"><button class="sort-btn"><span class="lg">Events Won</span><span class="sm">Titles</span></button></th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Events -->
+    <section class="events" aria-labelledby="evTitle">
+      <div class="section-head">
+        <h2 id="evTitle">Events</h2>
+        <span class="section-note">Most recent first</span>
+      </div>
+      <div class="event-list" id="eventList"></div>
+    </section>
+
+    <!-- Input module -->
+    <section class="input" id="inputSection" aria-labelledby="inTitle" hidden>
+      <div class="section-head">
+        <h2 id="inTitle">Record an Event</h2>
+        <span class="section-note" id="formMode">New event</span>
+      </div>
+      <div class="card input-card">
+        <div class="status-bar" id="statusBar">
+          <span id="statusText"></span>
+          <span class="tools">
+            <button class="btn small ghost" id="disconnectBtn" type="button" hidden>Disconnect</button>
+          </span>
+        </div>
+
+        <form id="connectForm" class="connect" novalidate>
+          <p>
+            Saving writes straight to the site's GitHub repository. Connect once on each device with a
+            GitHub access token that can edit this repository.
+          </p>
+          <div class="token-row">
+            <input type="password" id="fToken" placeholder="Paste a GitHub token" autocomplete="off" spellcheck="false" aria-label="GitHub token">
+            <button class="btn primary" type="submit" id="connectBtn">Connect</button>
+          </div>
+          <span id="connectMsg" role="status"></span>
+          <details class="how">
+            <summary>How to make a token</summary>
+            <ol>
+              <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub: new fine-grained token</a>.</li>
+              <li>Under Repository access, choose <strong>Only select repositories</strong> and pick <strong>SupremePai.github.io</strong>.</li>
+              <li>Under Permissions, set <strong>Contents</strong> to <strong>Read and write</strong>.</li>
+              <li>Generate it, copy it, and paste it above.</li>
+            </ol>
+            <p>The token stays on this device only. Use Disconnect on a shared computer.</p>
+          </details>
+        </form>
+
+        <form id="eventForm" novalidate hidden>
+          <fieldset>
+            <legend>Details</legend>
+            <div class="grid-4">
+              <label class="field">Set
+                <input type="text" id="fSet" list="setList" placeholder="e.g. Bloomburrow" autocomplete="off" required>
+              </label>
+              <label class="field">Event #
+                <input type="number" id="fNum" min="1" step="1" required>
+              </label>
+              <label class="field">Date
+                <input type="date" id="fDate" required>
+              </label>
+              <label class="field">Location
+                <input type="text" id="fLoc" list="locList" placeholder="e.g. Dan's basement" autocomplete="off">
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Participants <small>Name and colors played</small></legend>
+            <div class="rows" id="pRows"></div>
+            <button class="btn small" type="button" id="addP">Add participant</button>
+          </fieldset>
+
+          <fieldset>
+            <legend>Matches <small>Games won by each player</small></legend>
+            <div class="m-row m-head" aria-hidden="true">
+              <span>Round</span><span>Player</span><span>Games</span><span></span><span>Games</span><span>Player</span><span></span>
+            </div>
+            <div class="rows" id="mRows"></div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn small" type="button" id="addM">Add match</button>
+              <button class="btn small ghost" type="button" id="addRound">Add next round</button>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Winner <small>Defaults to the best match record</small></legend>
+            <div style="max-width: 320px;">
+              <select id="fWinner"></select>
+            </div>
+          </fieldset>
+
+          <div class="form-actions">
+            <span id="formMsg" role="status"></span>
+            <span class="right">
+              <button class="btn ghost" type="button" id="cancelBtn">Clear</button>
+              <button class="btn primary" type="submit" id="saveBtn">Save event</button>
+            </span>
+          </div>
+        </form>
+
+        <p class="help" id="saveHelp" hidden>
+          Each save is a commit to <code>data/buddies.json</code> on the main branch. You see the change here
+          right away; everyone else sees it once GitHub Pages finishes rebuilding, usually within a minute or two.
+        </p>
+      </div>
+    </section>
+
+    <datalist id="setList"></datalist>
+    <datalist id="locList"></datalist>
+    <datalist id="nameList"></datalist>
+
+    <footer class="site">
+      <span>Buddies: the Gathering</span>
+      <a href="/">Back to projects</a>
+    </footer>
+  </div>
+
+  <script>
+  (function () {
+    'use strict';
+
+    const EDIT_KEY = 'buddies-gathering:input-open';
+    const TOKEN_KEY = 'buddies-gathering:gh-token';
+    const COLORS = ['W', 'U', 'B', 'R', 'G'];
+
+    const GH = {
+      owner: 'SupremePai',
+      repo: 'SupremePai.github.io',
+      branch: 'main',
+      path: 'data/buddies.json',
+    };
+    const GH_FILE_URL = `https://api.github.com/repos/${GH.owner}/${GH.repo}/contents/${GH.path}`;
+
+    let token = localStorage.getItem(TOKEN_KEY) || '';
+    let ghUser = '';
+    let syncState = { kind: 'off', text: '' };
+
+    let data = { version: 1, updatedAt: '', events: [] };
+    let sort = { key: 'pct', dir: -1 };
+    let editingId = null;
+
+    const $ = (sel, root = document) => root.querySelector(sel);
+    const el = (tag, attrs = {}, ...kids) => {
+      const n = document.createElement(tag);
+      for (const [k, v] of Object.entries(attrs)) {
+        if (v == null || v === false) continue;
+        if (k === 'class') n.className = v;
+        else if (k === 'text') n.textContent = v;
+        else if (k.startsWith('on')) n.addEventListener(k.slice(2), v);
+        else n.setAttribute(k, v === true ? '' : v);
+      }
+      for (const kid of kids.flat()) if (kid != null && kid !== false) n.append(kid);
+      return n;
+    };
+
+    /* ---------------- Data ---------------- */
+
+    // Visitors read the file GitHub Pages serves. When connected, read straight from the
+    // repository instead, so a save you just made shows up before Pages finishes rebuilding.
+    async function load() {
+      let loaded = null;
+      if (token) {
+        ghFetch('https://api.github.com/user')
+          .then((r) => (r.ok ? r.json() : null))
+          .then((u) => { if (u) { ghUser = u.login || ''; renderStatus(); } })
+          .catch(() => {});
+        try {
+          loaded = (await ghRead()).data;
+          setSync('ok');
+        } catch (err) {
+          setSync('error', err.message);
+        }
+      }
+      if (!loaded) {
+        try {
+          const res = await fetch(GH.path, { cache: 'no-store' });
+          if (res.ok) loaded = await res.json();
+        } catch (e) { /* offline */ }
+      }
+      if (loaded) data = normalize(loaded);
+      render();
+    }
+
+    function normalize(d) {
+      return { version: 1, updatedAt: d.updatedAt || '', events: Array.isArray(d.events) ? d.events : [] };
+    }
+
+    /* ---------------- GitHub ---------------- */
+
+    function toBase64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = '';
+      for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+      return btoa(bin);
+    }
+    function fromBase64(b64) {
+      const bin = atob(b64.replace(/\s/g, ''));
+      return new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0)));
+    }
+
+    function ghFetch(url, opts = {}) {
+      return fetch(url, {
+        ...opts,
+        cache: 'no-store',
+        headers: {
+          Accept: 'application/vnd.github+json',
+          Authorization: `Bearer ${token}`,
+          'X-GitHub-Api-Version': '2022-11-28',
+          ...(opts.body ? { 'Content-Type': 'application/json' } : {}),
+        },
+      });
+    }
+
+    async function ghError(res, action) {
+      let detail = '';
+      try { detail = (await res.json()).message || ''; } catch (e) {}
+      if (res.status === 401) return new Error('GitHub rejected the token. It may have expired; disconnect and connect a new one.');
+      if (res.status === 403 || (res.status === 404 && action === 'write'))
+        return new Error("This token can't write to the repository. Give it Contents: Read and write on SupremePai.github.io.");
+      if (res.status === 404) return new Error("This token can't see the repository. Check its repository access.");
+      return new Error(`GitHub couldn't ${action === 'write' ? 'save' : 'load'} the data (${res.status}${detail ? ': ' + detail : ''}).`);
+    }
+
+    // Returns { data, sha }; sha is null if the file doesn't exist yet.
+    async function ghRead() {
+      const res = await ghFetch(`${GH_FILE_URL}?ref=${encodeURIComponent(GH.branch)}`);
+      if (res.status === 404) {
+        // Either the file is missing or the token can't see the repo; tell them apart.
+        const repo = await ghFetch(`https://api.github.com/repos/${GH.owner}/${GH.repo}`);
+        if (!repo.ok) throw await ghError(repo, 'read');
+        return { data: normalize({}), sha: null };
+      }
+      if (!res.ok) throw await ghError(res, 'read');
+      const file = await res.json();
+      return { data: normalize(JSON.parse(fromBase64(file.content))), sha: file.sha };
+    }
+
+    // Reads the latest file, applies `change` to it, and commits the result.
+    // Starting from the latest copy means a save never overwrites one made elsewhere.
+    async function ghCommit(change, message) {
+      for (let attempt = 0; attempt < 3; attempt++) {
+        const { data: fresh, sha } = await ghRead();
+        change(fresh);
+        fresh.updatedAt = new Date().toISOString();
+        const res = await ghFetch(GH_FILE_URL, {
+          method: 'PUT',
+          body: JSON.stringify({
+            message,
+            content: toBase64(JSON.stringify(fresh, null, 2) + '\n'),
+            branch: GH.branch,
+            ...(sha ? { sha } : {}),
+          }),
+        });
+        if (res.ok) { data = fresh; return; }
+        if (res.status === 409 || res.status === 422) continue; // file changed underneath us; retry on the newer copy
+        throw await ghError(res, 'write');
+      }
+      throw new Error('The data kept changing while saving. Try again.');
+    }
+
+    async function connect(newToken) {
+      token = newToken;
+      const who = await ghFetch('https://api.github.com/user');
+      if (!who.ok) {
+        token = '';
+        if (who.status === 401) throw new Error("GitHub didn't accept that token. Check that it was copied in full and hasn't expired.");
+        throw await ghError(who, 'read');
+      }
+      ghUser = (await who.json()).login || '';
+      try {
+        data = (await ghRead()).data;
+      } catch (err) { token = ''; ghUser = ''; throw err; }
+      localStorage.setItem(TOKEN_KEY, token);
+      setSync('ok');
+      render();
+    }
+
+    function disconnect() {
+      token = '';
+      ghUser = '';
+      localStorage.removeItem(TOKEN_KEY);
+      setSync('off');
+      resetForm();
+      render();
+    }
+
+    function setSync(kind, text = '') {
+      syncState = { kind, text };
+      renderStatus();
+    }
+
+    const uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+
+    /* ---------------- Stats ---------------- */
+
+    function matchResult(m) {
+      const a = Number(m.aGames) || 0, b = Number(m.bGames) || 0;
+      if (a > b) return { winner: m.a, loser: m.b };
+      if (b > a) return { winner: m.b, loser: m.a };
+      return { draw: true };
+    }
+
+    function eventStandings(ev) {
+      const rows = new Map();
+      for (const p of ev.participants) {
+        rows.set(p.name, { name: p.name, colors: p.colors || '', w: 0, l: 0, d: 0, gw: 0, gl: 0 });
+      }
+      const get = (name) => {
+        if (!rows.has(name)) rows.set(name, { name, colors: '', w: 0, l: 0, d: 0, gw: 0, gl: 0 });
+        return rows.get(name);
+      };
+      for (const m of ev.matches) {
+        const A = get(m.a), B = get(m.b);
+        const ag = Number(m.aGames) || 0, bg = Number(m.bGames) || 0;
+        A.gw += ag; A.gl += bg; B.gw += bg; B.gl += ag;
+        const r = matchResult(m);
+        if (r.draw) { A.d++; B.d++; }
+        else if (r.winner === m.a) { A.w++; B.l++; }
+        else { B.w++; A.l++; }
+      }
+      const gpct = (r) => (r.gw + r.gl) ? r.gw / (r.gw + r.gl) : 0;
+      const list = [...rows.values()].sort((x, y) =>
+        (y.w * 3 + y.d) - (x.w * 3 + x.d) || x.l - y.l || gpct(y) - gpct(x) || x.name.localeCompare(y.name));
+      let winner = ev.winner || null;
+      if (!winner && ev.matches.length && list.length) winner = list[0].name;
+      return { list, winner };
+    }
+
+    function leaderboard() {
+      const players = new Map();
+      const get = (name) => {
+        if (!players.has(name)) players.set(name, { name, w: 0, l: 0, d: 0, titles: 0, events: 0 });
+        return players.get(name);
+      };
+      for (const ev of data.events) {
+        const { list, winner } = eventStandings(ev);
+        for (const r of list) {
+          const p = get(r.name);
+          p.w += r.w; p.l += r.l; p.d += r.d; p.events++;
+        }
+        if (winner) get(winner).titles++;
+      }
+      const out = [...players.values()];
+      for (const p of out) p.pct = (p.w + p.l) ? p.w / (p.w + p.l) : null;
+
+      // Fixed ranking: win %, then wins, then events won
+      const ranked = [...out].sort(rankCompare);
+      ranked.forEach((p, i) => {
+        const prev = ranked[i - 1];
+        p.rank = prev && rankCompare(prev, p) === 0 ? prev.rank : i + 1;
+      });
+      return out;
+    }
+
+    function rankCompare(a, b) {
+      return (b.pct ?? -1) - (a.pct ?? -1) || b.w - a.w || b.titles - a.titles;
+    }
+
+    function allEventsSorted() {
+      return [...data.events].sort((a, b) =>
+        (b.date || '').localeCompare(a.date || '') ||
+        (Number(b.number) || 0) - (Number(a.number) || 0) ||
+        (b.createdAt || '').localeCompare(a.createdAt || ''));
+    }
+
+    /* ---------------- Formatting ---------------- */
+
+    const fmtPct = (p) => p == null ? '—' : (p * 100).toFixed(1) + '%';
+    const fmtRec = (r) => `${r.w}–${r.l}` + (r.d ? `–${r.d}` : '');
+    function fmtDate(d) {
+      if (!d) return '';
+      const dt = new Date(d + 'T00:00:00');
+      return isNaN(dt) ? d : dt.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+    }
+    function pips(colors) {
+      const cs = COLORS.filter((c) => (colors || '').includes(c));
+      const names = { W: 'White', U: 'Blue', B: 'Black', R: 'Red', G: 'Green', C: 'Colorless' };
+      const list = cs.length ? cs : ['C'];
+      return el('span', { class: 'pips', title: list.map((c) => names[c]).join(', ') },
+        list.map((c) => el('span', { class: 'pip ' + c, 'aria-label': names[c], text: c })));
+    }
+
+    /* ---------------- Render ---------------- */
+
+    function render() {
+      renderSummary();
+      renderLeaderboard();
+      renderEvents();
+      renderStatus();
+      refreshDatalists();
+    }
+
+    function renderSummary() {
+      const evs = allEventsSorted();
+      const matches = data.events.reduce((n, e) => n + e.matches.length, 0);
+      const names = new Set(data.events.flatMap((e) => e.participants.map((p) => p.name)));
+      const line = $('#summaryLine');
+      line.replaceChildren();
+      if (!evs.length) { line.textContent = 'No events recorded yet.'; return; }
+      line.append(
+        el('span', { text: `${evs.length} event${evs.length === 1 ? '' : 's'}` }),
+        el('span', { text: `${matches} match${matches === 1 ? '' : 'es'}` }),
+        el('span', { text: `${names.size} players` }),
+        el('span', { text: `Last played ${fmtDate(evs[0].date)}` })
+      );
+    }
+
+    function renderLeaderboard() {
+      const rows = leaderboard();
+      const { key, dir } = sort;
+      rows.sort((a, b) => {
+        let c;
+        if (key === 'name') c = a.name.localeCompare(b.name);
+        else if (key === 'pct') c = (a.pct ?? -1) - (b.pct ?? -1);
+        else c = a[key] - b[key];
+        return c * dir || rankCompare(a, b) || a.name.localeCompare(b.name);
+      });
+
+      document.querySelectorAll('#leaderboard th[data-key]').forEach((th) => {
+        if (th.dataset.key === key) th.setAttribute('aria-sort', dir === 1 ? 'ascending' : 'descending');
+        else th.removeAttribute('aria-sort');
+      });
+
+      const tbody = $('#leaderboard tbody');
+      tbody.replaceChildren();
+      if (!rows.length) {
+        tbody.append(el('tr', {}, el('td', { colspan: 7, class: 'empty' },
+          el('strong', { text: 'The table is empty' }),
+          'Record your first event to start the standings.')));
+        return;
+      }
+      for (const p of rows) {
+        const pctW = p.pct == null ? 0 : Math.round(p.pct * 100);
+        tbody.append(el('tr', { class: p.rank === 1 && p.pct != null ? 'top' : null },
+          el('td', { class: 'rank', text: p.rank }),
+          el('td', {}, el('span', { class: 'pname', text: p.name })),
+          el('td', { class: 'played', text: p.events }),
+          el('td', { text: p.w }),
+          el('td', { text: p.l }),
+          el('td', {}, el('span', { class: 'pct-cell' },
+            el('span', { class: 'pct-bar', 'aria-hidden': 'true' }, el('i', { style: `width:${pctW}%` })),
+            el('span', { text: fmtPct(p.pct) }))),
+          el('td', {}, el('span', { class: 'titles' + (p.titles ? '' : ' zero'), text: p.titles }))
+        ));
+      }
+    }
+
+    function renderEvents() {
+      const list = $('#eventList');
+      const openIds = new Set([...list.querySelectorAll('details[open]')].map((d) => d.dataset.id));
+      list.replaceChildren();
+      const evs = allEventsSorted();
+      if (!evs.length) {
+        list.append(el('div', { class: 'card empty' },
+          el('strong', { text: 'No events yet' }),
+          'Open Input in the top corner to record one.'));
+        return;
+      }
+      const inputOpen = !$('#inputSection').hidden && !!token;
+
+      for (const ev of evs) {
+        const { list: standings, winner } = eventStandings(ev);
+        const wRow = standings.find((r) => r.name === winner);
+
+        const summary = el('summary', {},
+          el('div', {},
+            el('div', {},
+              el('span', { class: 'ev-set', text: ev.set }),
+              el('span', { class: 'ev-num', text: `Event ${ev.number}` })),
+            el('div', { class: 'ev-meta' },
+              ev.date ? el('span', { text: fmtDate(ev.date) }) : null,
+              ev.location ? el('span', { text: ev.location }) : null,
+              el('span', { text: `${ev.participants.length} players` }))),
+          el('div', { class: 'ev-winner' },
+            el('div', { class: 'label', text: 'Winner' }),
+            el('div', { class: 'name' },
+              wRow ? pips(wRow.colors) : null,
+              el('span', { text: winner || '—' }),
+              wRow ? el('span', { class: 'rec', text: fmtRec(wRow) }) : null)),
+          el('span', { class: 'chev', 'aria-hidden': 'true' })
+        );
+
+        // Standings table
+        const st = el('table', { class: 'standings' },
+          el('thead', {}, el('tr', {},
+            el('th', { text: 'Player' }), el('th', { text: 'Colors' }),
+            el('th', { class: 'num', text: 'Record' }), el('th', { class: 'num', text: 'Games' }))),
+          el('tbody', {}, standings.map((r) => el('tr', { class: r.name === winner ? 'won' : null },
+            el('td', { text: r.name }),
+            el('td', {}, pips(r.colors)),
+            el('td', { class: 'num', text: fmtRec(r) }),
+            el('td', { class: 'num muted', text: `${r.gw}–${r.gl}` })))));
+
+        // Matches grouped by round
+        const matchesWrap = el('div', {});
+        if (!ev.matches.length) {
+          matchesWrap.append(el('p', { class: 'section-note', text: 'No matches recorded.' }));
+        } else {
+          const rounds = new Map();
+          for (const m of ev.matches) {
+            const r = Number(m.round) || 0;
+            if (!rounds.has(r)) rounds.set(r, []);
+            rounds.get(r).push(m);
+          }
+          for (const r of [...rounds.keys()].sort((a, b) => a - b)) {
+            matchesWrap.append(el('div', { class: 'round-label', text: r ? `Round ${r}` : 'Unnumbered' }));
+            const group = el('div', {});
+            for (const m of rounds.get(r)) {
+              const res = matchResult(m);
+              const cls = (n) => res.draw ? 'd' : (res.winner === n ? 'w' : 'l');
+              group.append(el('div', { class: 'match' },
+                el('span', { class: 'a ' + cls(m.a), text: m.a }),
+                el('span', { class: 'score', text: `${m.aGames}–${m.bGames}` }),
+                el('span', { class: 'b ' + cls(m.b), text: m.b })));
+            }
+            matchesWrap.append(group);
+          }
+        }
+
+        const body = el('div', { class: 'ev-body' },
+          el('div', {}, el('h3', { text: 'Participants' }), st),
+          el('div', {}, el('h3', { text: 'Matches' }), matchesWrap),
+          inputOpen ? el('div', { class: 'ev-actions' },
+            el('button', { class: 'btn small', type: 'button', text: 'Edit', onclick: () => startEdit(ev.id) }),
+            el('button', { class: 'btn small danger', type: 'button', text: 'Delete', onclick: () => deleteEvent(ev.id) })) : null
+        );
+
+        list.append(el('details', { class: 'event card', 'data-id': ev.id, open: openIds.has(ev.id) }, summary, body));
+      }
+    }
+
+    function renderStatus() {
+      const connected = !!token;
+      const { kind, text } = syncState;
+      const bar = $('#statusBar');
+      bar.classList.remove('error', 'off', 'busy');
+      let msg;
+      if (!connected) { bar.classList.add('off'); msg = 'Not connected. Connect to GitHub to save events to the site.'; }
+      else if (kind === 'busy') { bar.classList.add('busy'); msg = text; }
+      else if (kind === 'error') { bar.classList.add('error'); msg = text; }
+      else msg = text || `Connected to GitHub${ghUser ? ' as ' + ghUser : ''}. Saves publish to the site.`;
+      $('#statusText').replaceChildren(el('span', { class: 'dot' }), msg);
+
+      $('#disconnectBtn').hidden = !connected;
+      $('#connectForm').hidden = connected;
+      $('#eventForm').hidden = !connected;
+      $('#saveHelp').hidden = !connected;
+    }
+
+    function refreshDatalists() {
+      const fill = (id, values) => {
+        const dl = document.getElementById(id);
+        dl.replaceChildren(...[...new Set(values.filter(Boolean))].sort().map((v) => el('option', { value: v })));
+      };
+      fill('setList', data.events.map((e) => e.set));
+      fill('locList', data.events.map((e) => e.location));
+      fill('nameList', data.events.flatMap((e) => e.participants.map((p) => p.name)));
+    }
+
+    /* ---------------- Sorting ---------------- */
+
+    $('#leaderboard thead').addEventListener('click', (e) => {
+      const th = e.target.closest('th[data-key]');
+      if (!th) return;
+      const key = th.dataset.key;
+      if (sort.key === key) sort.dir *= -1;
+      else sort = { key, dir: key === 'name' || key === 'l' ? 1 : -1 };
+      renderLeaderboard();
+    });
+
+    /* ---------------- Input module ---------------- */
+
+    const pRows = $('#pRows'), mRows = $('#mRows');
+
+    function setInputOpen(open) {
+      $('#inputSection').hidden = !open;
+      $('#toggleInput').setAttribute('aria-pressed', String(open));
+      localStorage.setItem(EDIT_KEY, open ? '1' : '');
+      renderEvents();
+    }
+    $('#toggleInput').addEventListener('click', () => {
+      const open = $('#inputSection').hidden;
+      setInputOpen(open);
+      if (open) $('#inputSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    function addParticipantRow(p = { name: '', colors: '' }) {
+      const name = el('input', { type: 'text', list: 'nameList', placeholder: 'Player name', autocomplete: 'off', 'aria-label': 'Player name', value: p.name });
+      const toggles = el('span', { class: 'color-toggles', role: 'group', 'aria-label': 'Colors' },
+        COLORS.map((c) => el('button', {
+          type: 'button', 'data-c': c, text: c, 'aria-pressed': String((p.colors || '').includes(c)),
+          onclick: (e) => { const b = e.currentTarget; b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true')); }
+        })));
+      const row = el('div', { class: 'p-row' }, name, toggles,
+        el('button', { type: 'button', class: 'icon-btn', 'aria-label': 'Remove participant', text: '×',
+          onclick: () => { row.remove(); refreshPlayerSelects(); } }));
+      name.addEventListener('input', refreshPlayerSelects);
+      pRows.append(row);
+      return row;
+    }
+
+    function participantNames() {
+      return [...new Set([...pRows.querySelectorAll('.p-row input')].map((i) => i.value.trim()).filter(Boolean))];
+    }
+
+    function fillSelect(sel, names, placeholder) {
+      const cur = sel.value || sel.dataset.pending || '';
+      sel.replaceChildren(el('option', { value: '', text: placeholder }),
+        ...names.map((n) => el('option', { value: n, text: n })));
+      if (cur && !names.includes(cur)) sel.append(el('option', { value: cur, text: cur + ' (not listed)' }));
+      sel.value = cur;
+      delete sel.dataset.pending;
+    }
+
+    function refreshPlayerSelects() {
+      const names = participantNames();
+      mRows.querySelectorAll('select.player').forEach((s) => fillSelect(s, names, 'Select'));
+      fillSelect($('#fWinner'), names, 'Auto (best record)');
+    }
+
+    function addMatchRow(m = {}) {
+      const last = mRows.lastElementChild;
+      const roundVal = m.round ?? (last ? last.querySelector('.round-in').value : 1);
+      const selA = el('select', { class: 'player', 'aria-label': 'Player one' });
+      const selB = el('select', { class: 'player', 'aria-label': 'Player two' });
+      selA.dataset.pending = m.a || '';
+      selB.dataset.pending = m.b || '';
+      const row = el('div', { class: 'm-row' },
+        el('label', { class: 'round-wrap' },
+          el('span', { class: 'round-tag', text: 'Round' }),
+          el('input', { type: 'number', class: 'round-in', min: 1, step: 1, inputmode: 'numeric', value: roundVal, 'aria-label': 'Round' })),
+        selA,
+        el('input', { type: 'number', class: 'ga', inputmode: 'numeric', placeholder: '0', min: 0, max: 9, step: 1, value: m.aGames ?? '', 'aria-label': 'Player one games won' }),
+        el('span', { class: 'vs', text: '–' }),
+        el('input', { type: 'number', class: 'gb', inputmode: 'numeric', placeholder: '0', min: 0, max: 9, step: 1, value: m.bGames ?? '', 'aria-label': 'Player two games won' }),
+        selB,
+        el('button', { type: 'button', class: 'icon-btn', 'aria-label': 'Remove match', text: '×', onclick: () => row.remove() }));
+      mRows.append(row);
+      const names = participantNames();
+      fillSelect(selA, names, 'Select');
+      fillSelect(selB, names, 'Select');
+      return row;
+    }
+
+    $('#addP').addEventListener('click', () => addParticipantRow().querySelector('input').focus());
+    $('#addM').addEventListener('click', () => addMatchRow());
+    $('#addRound').addEventListener('click', () => {
+      const rounds = [...mRows.querySelectorAll('.round-in')].map((i) => Number(i.value) || 0);
+      const next = rounds.length ? Math.max(...rounds) + 1 : 1;
+      const n = Math.max(1, Math.floor(participantNames().length / 2));
+      for (let i = 0; i < n; i++) addMatchRow({ round: next });
+    });
+
+    function nextEventNumber(set) {
+      const nums = data.events.filter((e) => e.set.toLowerCase() === set.trim().toLowerCase() && e.id !== editingId)
+        .map((e) => Number(e.number) || 0);
+      return nums.length ? Math.max(...nums) + 1 : 1;
+    }
+    let numTouched = false;
+    $('#fNum').addEventListener('input', () => { numTouched = true; });
+    $('#fSet').addEventListener('change', () => {
+      if (!numTouched && !editingId) $('#fNum').value = nextEventNumber($('#fSet').value);
+    });
+
+    function today() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function resetForm() {
+      editingId = null;
+      numTouched = false;
+      $('#eventForm').reset();
+      $('#fDate').value = today();
+      $('#fNum').value = '';
+      pRows.replaceChildren();
+      mRows.replaceChildren();
+      for (let i = 0; i < 4; i++) addParticipantRow();
+      refreshPlayerSelects();
+      $('#formMode').textContent = 'New event';
+      $('#saveBtn').textContent = 'Save event';
+      $('#cancelBtn').textContent = 'Clear';
+      setMsg('');
+    }
+
+    function startEdit(id) {
+      const ev = data.events.find((e) => e.id === id);
+      if (!ev) return;
+      resetForm();
+      editingId = id;
+      numTouched = true;
+      $('#fSet').value = ev.set;
+      $('#fNum').value = ev.number;
+      $('#fDate').value = ev.date || '';
+      $('#fLoc').value = ev.location || '';
+      pRows.replaceChildren();
+      ev.participants.forEach((p) => addParticipantRow(p));
+      ev.matches.forEach((m) => addMatchRow(m));
+      $('#fWinner').dataset.pending = ev.winner || '';
+      refreshPlayerSelects();
+      $('#formMode').textContent = `Editing ${ev.set}, Event ${ev.number}`;
+      $('#saveBtn').textContent = 'Save changes';
+      $('#cancelBtn').textContent = 'Cancel edit';
+      $('#inputSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    let saving = false;
+    const formError = (text) => Object.assign(new Error(text), { isFormError: true });
+
+    async function runSave(busyText, change, message) {
+      if (saving) return false;
+      saving = true;
+      $('#saveBtn').disabled = true;
+      setSync('busy', busyText);
+      try {
+        await ghCommit(change, message);
+        setSync('ok');
+        render();
+        return true;
+      } catch (err) {
+        setSync(err.isFormError ? 'ok' : 'error', err.isFormError ? '' : err.message);
+        setMsg(err.message);
+        return false;
+      } finally {
+        saving = false;
+        $('#saveBtn').disabled = false;
+      }
+    }
+
+    async function deleteEvent(id) {
+      const ev = data.events.find((e) => e.id === id);
+      if (!ev) return;
+      if (!confirm(`Delete ${ev.set}, Event ${ev.number} from the site?`)) return;
+      const ok = await runSave('Deleting from GitHub...',
+        (fresh) => { fresh.events = fresh.events.filter((e) => e.id !== id); },
+        `Buddies: remove ${ev.set} event ${ev.number}`);
+      if (ok && editingId === id) resetForm();
+    }
+
+    function setMsg(text, ok) {
+      const m = $('#formMsg');
+      m.textContent = text;
+      m.className = text ? (ok ? 'form-ok' : 'form-error') : '';
+    }
+
+    $('#cancelBtn').addEventListener('click', resetForm);
+
+    $('#eventForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const set = $('#fSet').value.trim();
+      const number = parseInt($('#fNum').value, 10);
+      const date = $('#fDate').value;
+      const location = $('#fLoc').value.trim();
+
+      const seen = new Set();
+      const participants = [];
+      for (const row of pRows.querySelectorAll('.p-row')) {
+        const name = row.querySelector('input').value.trim();
+        if (!name) continue;
+        if (seen.has(name.toLowerCase())) return setMsg(`${name} is listed twice.`);
+        seen.add(name.toLowerCase());
+        const colors = [...row.querySelectorAll('.color-toggles button[aria-pressed="true"]')].map((b) => b.dataset.c).join('');
+        participants.push({ name, colors });
+      }
+
+      const matches = [];
+      for (const row of mRows.querySelectorAll('.m-row')) {
+        const [a, b] = [...row.querySelectorAll('select.player')].map((s) => s.value);
+        const ga = row.querySelector('.ga').value, gb = row.querySelector('.gb').value;
+        const round = parseInt(row.querySelector('.round-in').value, 10) || 1;
+        if (!a && !b && ga === '' && gb === '') continue; // blank row
+        if (!a || !b) return setMsg('Every match needs two players.');
+        if (a === b) return setMsg(`${a} can't play themselves.`);
+        if (ga === '' || gb === '') return setMsg(`Enter games won for ${a} vs ${b}.`);
+        matches.push({ round, a, b, aGames: Number(ga), bGames: Number(gb) });
+      }
+
+      if (!set) return setMsg('Enter the set.');
+      if (!number || number < 1) return setMsg('Enter the event number.');
+      if (!date) return setMsg('Enter the date.');
+      if (participants.length < 2) return setMsg('Add at least two participants.');
+      const winner = $('#fWinner').value || null;
+      const id = editingId;
+      const fields = { set, number, date, location, participants, matches, winner };
+      setMsg('');
+
+      // Applied to the latest copy from GitHub, so the duplicate check sees saves made elsewhere too.
+      const change = (fresh) => {
+        const dupe = fresh.events.find((ev) => ev.id !== id && ev.set.toLowerCase() === set.toLowerCase() && Number(ev.number) === number);
+        if (dupe) throw formError(`${dupe.set} Event ${number} already exists.`);
+        if (id) {
+          const ev = fresh.events.find((x) => x.id === id);
+          if (!ev) throw formError('That event was deleted elsewhere, so there is nothing to update.');
+          Object.assign(ev, fields);
+        } else {
+          fresh.events.push({ id: uid(), createdAt: new Date().toISOString(), ...fields });
+        }
+      };
+      const label = `${set} event ${number}`;
+      const ok = await runSave('Saving to GitHub...', change, `Buddies: ${id ? 'update' : 'add'} ${label}`);
+      if (!ok) return;
+      resetForm();
+      setMsg(id ? `Changes to ${label} saved to the site.` : `${label} saved to the site.`, true);
+    });
+
+    /* ---------------- Connect ---------------- */
+
+    $('#connectForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const t = $('#fToken').value.trim();
+      const msg = $('#connectMsg');
+      if (!t) { msg.className = 'form-error'; msg.textContent = 'Paste a token first.'; return; }
+      $('#connectBtn').disabled = true;
+      msg.className = 'section-note';
+      msg.textContent = 'Checking the token with GitHub...';
+      try {
+        await connect(t);
+        $('#fToken').value = '';
+        msg.textContent = '';
+      } catch (err) {
+        msg.className = 'form-error';
+        msg.textContent = err.message;
+      } finally {
+        $('#connectBtn').disabled = false;
+      }
+    });
+
+    $('#disconnectBtn').addEventListener('click', () => {
+      if (confirm('Disconnect GitHub on this device? You will need the token again to save.')) disconnect();
+    });
+
+    /* ---------------- Init ---------------- */
+
+    localStorage.removeItem('buddies-gathering:data'); // left over from the old browser-only version
+    resetForm();
+    renderStatus();
+    if (localStorage.getItem(EDIT_KEY)) {
+      $('#inputSection').hidden = false;
+      $('#toggleInput').setAttribute('aria-pressed', 'true');
+    }
+    load();
+  })();
+  </script>
+</body>
+</html>
