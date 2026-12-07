@@ -4,11 +4,13 @@
 
 import { writeFile } from 'node:fs/promises';
 
+// ::error:: lines show up as annotations on the run's summary page.
+const fail = msg => { console.log(`::error::${msg}`); process.exit(1); };
+
 const user = process.env.DISCOGS_USER || 'SupremePai';
 const token = process.env.DISCOGS_TOKEN;
 if (!token) {
-  console.error('DISCOGS_TOKEN is not set.');
-  process.exit(1);
+  fail('DISCOGS_TOKEN is not set. Add it under Settings → Secrets and variables → Actions.');
 }
 
 const headers = {
@@ -35,8 +37,7 @@ let url = `https://api.discogs.com/users/${encodeURIComponent(user)}/collection/
 while (url) {
   const res = await fetch(url, { headers });
   if (!res.ok) {
-    console.error(`Discogs returned ${res.status}: ${await res.text()}`);
-    process.exit(1);
+    fail(`Discogs returned ${res.status}: ${(await res.text()).slice(0, 300)}`);
   }
   const page = await res.json();
   for (const r of page.releases) {
