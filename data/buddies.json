@@ -1,5 +1,70 @@
 {
   "version": 1,
-  "updatedAt": "",
-  "events": []
+  "updatedAt": "2026-12-07T16:18:18.256Z",
+  "events": [
+    {
+      "id": "1sj8lgcj5ij4",
+      "createdAt": "2026-12-07T16:18:18.256Z",
+      "set": "The Hobbit",
+      "number": 2,
+      "date": "2026-12-05",
+      "location": "Hex & Co. Union Square",
+      "participants": [
+        {
+          "name": "Raul",
+          "colors": "RG"
+        },
+        {
+          "name": "Logan",
+          "colors": "UBR"
+        },
+        {
+          "name": "Patrick",
+          "colors": "BG"
+        },
+        {
+          "name": "Andrea",
+          "colors": "BR"
+        }
+      ],
+      "matches": [
+        {
+          "round": 1,
+          "a": "Raul",
+          "b": "Patrick",
+          "aGames": 0,
+          "bGames": 2
+        },
+        {
+          "round": 1,
+          "a": "Logan",
+          "b": "Andrea",
+          "aGames": 2,
+          "bGames": 0
+        },
+        {
+          "round": 2,
+          "a": "Raul",
+          "b": "Andrea",
+          "aGames": 1,
+          "bGames": 2
+        },
+        {
+          "round": 2,
+          "a": "Logan",
+          "b": "Patrick",
+          "aGames": 2,
+          "bGames": 1
+        },
+        {
+          "round": 3,
+          "a": "Raul",
+          "b": "Logan",
+          "aGames": 0,
+          "bGames": 3
+        }
+      ],
+      "winner": null
+    }
+  ]
 }
