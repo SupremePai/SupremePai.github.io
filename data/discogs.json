@@ -2,6 +2,26 @@
  "user": "SupremePai",
  "records": [
   {
+   "id": 552377,
+   "title": "Asalto Navideño",
+   "artist": "Willie Colon Canta Hector Lavoe",
+   "year": 1972,
+   "label": "Fania Records",
+   "format": "Vinyl",
+   "formatDetail": "LP, Album, Repress, Stereo",
+   "genres": [
+    "Latin"
+   ],
+   "styles": [
+    "Salsa",
+    "Son"
+   ],
+   "cover": "https://i.discogs.com/DxW8aulCDUx6YrNcnee1kfKTfhDpG-7kVSyho7x09Bc/rs:fit/g:sm/q:90/h:451/w:451/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTU1MjM3/Ny0xMjM2MzEyMjg0/LmpwZWc.jpeg",
+   "thumb": "https://i.discogs.com/JIbPVXVwDZDOFQ0S1dKbYvXvvr1kTPWOFPQqaaEGS1E/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTU1MjM3/Ny0xMjM2MzEyMjg0/LmpwZWc.jpeg",
+   "added": "2026-12-16T10:46:22-08:00",
+   "rating": 0
+  },
+  {
    "id": 16271627,
    "title": "A Charlie Brown Christmas",
    "artist": "Vince Guaraldi Trio",
